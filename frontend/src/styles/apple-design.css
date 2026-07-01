@@ -1,0 +1,214 @@
+/* ==========================================
+   Minimal Design System
+   ========================================== */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  /* Colors — minimal monochrome + blue accent */
+  --apple-blue:          #007AFF;
+  --apple-blue-dark:     #0056CC;
+  --apple-red:           #FF3B30;
+  --apple-orange:        #FF9500;
+  --apple-green:         #34C759;
+  --apple-purple:        #5856D6;
+
+  /* Backgrounds — flat, no glass */
+  --bg-primary:          #fafafa;
+  --bg-secondary:        #ffffff;
+  --bg-tertiary:         #f5f5f5;
+  --bg-hover:            #f0f0f0;
+
+  /* Text */
+  --text-primary:        #000000;
+  --text-secondary:      #000000;
+  --text-tertiary:       #000000;
+  --text-placeholder:    #cccccc;
+
+  /* Borders */
+  --border-color:        #e5e5e5;
+  --border-light:        #eeeeee;
+
+  /* Shadows — minimal */
+  --shadow-none:          none;
+  --shadow-xs:            0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:            0 1px 3px rgba(0,0,0,0.06);
+
+  /* Radii */
+  --radius-xs:            4px;
+  --radius-sm:            6px;
+  --radius-md:            8px;
+  --radius-lg:            12px;
+  --radius-xl:            16px;
+
+  /* Spacing */
+  --space-0:              0;
+  --space-1:              4px;
+  --space-2:              8px;
+  --space-3:              12px;
+  --space-4:              16px;
+  --space-5:              20px;
+  --space-6:              24px;
+  --space-8:              32px;
+  --space-10:             40px;
+  --space-12:             48px;
+  --space-16:             64px;
+
+  /* Typography */
+  --font-sans:            -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono:            'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Transitions */
+  --transition-fast:      0.15s ease;
+  --transition-normal:    0.25s ease;
+}
+
+/* ---------- Global Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+a { color: var(--apple-blue); text-decoration: none; }
+a:hover { color: var(--apple-blue-dark); }
+
+code, pre { font-family: var(--font-mono); }
+
+/* ---------- Apple-style Buttons — minimal ---------- */
+.apple-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  outline: none;
+}
+
+.apple-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.apple-btn-primary {
+  background: var(--text-primary);
+  color: #fff;
+}
+.apple-btn-primary:hover:not(:disabled) {
+  background: #333;
+}
+
+.apple-btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.apple-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.apple-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+.apple-btn-ghost:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.apple-btn-danger {
+  background: transparent;
+  color: var(--apple-red);
+  border: 1px solid transparent;
+}
+.apple-btn-danger:hover:not(:disabled) {
+  background: rgba(255,59,48,0.06);
+}
+
+/* ---------- Apple-like Input ---------- */
+.apple-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+  line-height: 1.5;
+}
+
+.apple-input:focus {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.06);
+}
+
+.apple-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.apple-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* ---------- Card — minimal ---------- */
+.apple-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+/* ---------- Tags ---------- */
+.apple-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.02em;
+}
+
+.apple-tag-draft       { background: #f0f0f0; color: #999; }
+.apple-tag-generating  { background: #e6f0ff; color: var(--apple-blue); }
+.apple-tag-completed   { background: #e6f5ee; color: var(--apple-green); }
+.apple-tag-failed      { background: #ffe8e6; color: var(--apple-red); }
+
+/* ---------- Glass panel — removed, now flat white ---------- */
+.glass-strong {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* ---------- Animations ---------- */
+.animate-fade-in-up {
+  animation: fadeInUp 0.25s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
